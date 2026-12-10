@@ -833,7 +833,7 @@
   font-weight: 670;
   line-height: 1.14;
 }
-.VPContent.is-home:has(.product-home) .VPHero .tagline { margin-bottom: 24px; }
+.VPContent.is-home:has(.product-home) .VPHero .tagline { margin: 20px auto 24px; text-align: center; }
 
 @media (max-width: 767px) {
   /* A filter on the nav would contain the fixed VitePress menu in the top bar. */
