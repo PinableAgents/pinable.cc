@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { productNav } from './product-nav.js'
 
 export default defineConfig({
   title: 'Pinable',
@@ -25,11 +26,7 @@ export default defineConfig({
     logo: '/assets/images/logo.png',
     siteTitle: 'Pinable',
 
-    nav: [
-      { text: '首页', link: '/' },
-      { text: 'Desktop', link: '/about' },
-      { text: 'Work 企业版', link: '/work' },
-    ],
+    nav: productNav,
 
     search: {
       provider: 'local',

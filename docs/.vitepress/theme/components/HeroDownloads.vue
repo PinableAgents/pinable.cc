@@ -21,9 +21,9 @@ import { detectPlatform } from '../lib/platform.js'
  * fallback in place.
  */
 
-const props = defineProps({ startExpanded: { type: Boolean, default: false }, showWorkLink: { type: Boolean, default: false } })
+defineProps({ showWorkLink: { type: Boolean, default: false } })
 const feed = ref(null)
-const expanded = ref(props.startExpanded)
+const expanded = ref(false)
 
 /** Only offer entries the manifest actually resolves to a URL. */
 const available = computed(() => resolveDownloads(feed.value))

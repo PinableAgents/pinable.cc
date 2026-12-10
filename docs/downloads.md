@@ -16,7 +16,7 @@ hero:
       <h2 id="downloads-title">下载最新版本</h2>
       <p>选择你的操作系统。推荐版本会根据当前设备自动显示。macOS 桌面端需要 macOS 12 或更高版本；Windows 提供便携版与安装程序；Linux 提供不含桌面界面的 Core 运行包。</p>
     </div>
-    <HeroDownloads :start-expanded="true" />
+    <HeroDownloads />
   </section>
 
   <section class="downloads-note">

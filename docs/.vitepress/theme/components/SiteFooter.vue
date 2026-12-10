@@ -1,9 +1,10 @@
 <script setup>
+import { productNav } from '../../product-nav.js'
+
 const year = new Date().getFullYear()
 
 const links = [
-  { text: 'Desktop', href: '/about' },
-  { text: 'Work 企业版', href: '/work' },
+  ...productNav.map(({ text, link }) => ({ text, href: link })),
   { text: '下载', href: '/downloads' },
   { text: '联系我们', href: 'https://github.com/PinableAgents/pinable.cc', rel: 'noreferrer' },
   { text: 'GitHub', href: 'https://github.com/PinableAgents', rel: 'noreferrer' },
