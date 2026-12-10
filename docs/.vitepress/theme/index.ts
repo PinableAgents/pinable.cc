@@ -41,8 +41,8 @@ export default {
 
     return h(DefaultTheme.Layout, null, {
       'doc-after': () => h(AdSlot),
-      'home-hero-actions-after': () => (isLanding() ? h(HeroDownloads) : null),
-      'home-hero-after': () => h(HeroMeta),
+      'home-hero-actions-after': () => (isLanding() ? h(HeroDownloads, { showWorkLink: true }) : null),
+      'home-hero-after': () => (isLanding() ? null : h(HeroMeta)),
       'layout-bottom': () => h('div', null, [h(SectionRail), h(SiteFooter)]),
     })
   },

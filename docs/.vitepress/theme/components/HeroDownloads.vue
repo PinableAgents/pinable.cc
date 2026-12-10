@@ -21,7 +21,7 @@ import { detectPlatform } from '../lib/platform.js'
  * fallback in place.
  */
 
-const props = defineProps({ startExpanded: { type: Boolean, default: false } })
+const props = defineProps({ startExpanded: { type: Boolean, default: false }, showWorkLink: { type: Boolean, default: false } })
 const feed = ref(null)
 const expanded = ref(props.startExpanded)
 
@@ -39,7 +39,7 @@ const primaryTarget = computed(() => recommended.value ?? null)
 const primaryUrl = computed(() => primaryTarget.value?.url || RELEASES_PAGE)
 
 const primaryLabel = computed(() =>
-  primaryTarget.value ? `下载 ${primaryTarget.value.label}` : '下载 PinableAgents',
+  primaryTarget.value ? `下载 Desktop · ${primaryTarget.value.label}` : '下载 Desktop',
 )
 
 const primaryHint = computed(() => primaryTarget.value?.hint ?? '')
@@ -83,6 +83,8 @@ onMounted(async () => {
         <span class="hd-primary-label">{{ primaryLabel }}</span>
         <span v-if="primaryHint" class="hd-primary-hint">{{ primaryHint }}</span>
       </a>
+
+      <a v-if="showWorkLink" class="hd-toggle hd-work" href="/work">了解 Work 企业版</a>
 
       <button
         v-if="alternatives.length"
@@ -184,6 +186,8 @@ onMounted(async () => {
   background: var(--vp-c-bg-soft);
   border-color: var(--vp-c-text-3);
 }
+
+.hd-work { text-decoration: none; }
 
 .hd-caret {
   font-family: var(--vp-font-family-mono);

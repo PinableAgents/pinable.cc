@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'PinableAgents',
-  description: '面向超级个体与 AI Power User 的软件交付工作台，统一管理多 AI Runtime 与可安装能力，让个人研发可控、可复用、可追踪。',
+  title: 'Pinable',
+  description: 'PinableDesktop 个人研发工作台，PinableWork 企业版。把活拆给 Agent，把交付和责任留给人。',
 
   lang: 'zh-CN',
   base: '/',
@@ -23,12 +23,12 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/assets/images/logo.png',
-    siteTitle: 'PinableAgents',
+    siteTitle: 'Pinable',
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '产品', link: '/about' },
-      { text: '功能', link: '/#capabilities' },
+      { text: 'Desktop', link: '/about' },
+      { text: 'Work 企业版', link: '/work' },
       { text: '下载', link: '/downloads' },
     ],
 
@@ -38,7 +38,8 @@ export default defineConfig({
           text: '快速链接',
           items: [
             { text: '首页', link: '/' },
-            { text: '产品', link: '/about' },
+            { text: 'Desktop', link: '/about' },
+            { text: 'Work 企业版', link: '/work' },
           ]
         },
       ],

@@ -35,7 +35,7 @@ describe('HeroDownloads', () => {
     const wrapper = mount(HeroDownloads)
 
     expect(wrapper.find('.hd-primary').attributes('href')).toBe(RELEASES_PAGE)
-    expect(wrapper.text()).toContain('下载 PinableAgents')
+    expect(wrapper.text()).toContain('下载 Desktop')
 
     resolveFetch({ ok: true, json: async () => makeFeed() })
     await flushPromises()

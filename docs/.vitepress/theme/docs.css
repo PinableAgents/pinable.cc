@@ -211,6 +211,13 @@
   overflow: hidden;
 }
 
+.VPContent.is-home:has(.product-home) .VPHero {
+  padding: clamp(60px, 7vw, 100px) 0 clamp(28px, 4vw, 56px);
+  border-bottom: 0;
+}
+
+.VPContent.is-home:has(.product-home) .VPHero::before { display: none; }
+
 /* Full-page dot grid — both halves, no mask */
 .VPContent.is-home .VPHero::before {
   content: '';
@@ -307,7 +314,7 @@
   display: none;
 }
 
-.VPContent.is-home .VPHero .hd-toggle {
+.VPContent.is-home .VPHero .hd-toggle:not(.hd-work) {
   display: none;
 }
 
