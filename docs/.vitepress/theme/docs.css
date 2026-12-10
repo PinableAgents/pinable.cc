@@ -807,3 +807,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep wide capability tables scrollable without widening the whole page. */
+.VPContent:not(.is-home) .vp-doc .tier-matrix {
+  overflow-x: auto;
+}

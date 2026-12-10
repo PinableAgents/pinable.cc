@@ -11,6 +11,8 @@ description: PinableDesktop 个人研发工作台和授权能力对比。
 
 ## 功能对比
 
+<div class="tier-matrix" tabindex="0" role="region" aria-label="Desktop 功能对比，可横向滚动">
+
 | 能力 | 社区版 Community | 专业版 Pro | 高级版 Power | 团队版 Team |
 | --- | :---: | :---: | :---: | :---: |
 | 提供商、执行引擎、模型、算力池 | ✓ | ✓ | ✓ | ✓ |
@@ -21,6 +23,8 @@ description: PinableDesktop 个人研发工作台和授权能力对比。
 | 任务记忆、经验库和按需召回 | — | — | ✓ | ✓ |
 | 服务器管理与任务绑定、连接器 A2A | — | — | — | ✓ |
 | PinableWeb 静态网站和资源共享服务 | — | — | — | ✓ |
+
+</div>
 
 这张表按当前源码的授权能力整理。公开下载版可能滞后；部分组件还需要独立安装或运行环境，以应用内实际状态为准。团队版 Team 是 **PinableDesktop 的授权档位**，不等于 PinableWork 企业版。
 
