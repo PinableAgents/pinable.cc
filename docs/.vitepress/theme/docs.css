@@ -812,3 +812,25 @@
 .VPContent:not(.is-home) .vp-doc .tier-matrix {
   overflow-x: auto;
 }
+
+/* Product landing only: centered headline and download actions, without affecting docs. */
+.VPContent.is-home:has(.product-home) .VPHero .main {
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: center;
+}
+.VPContent.is-home:has(.product-home) .VPHero .heading,
+.VPContent.is-home:has(.product-home) .VPHero .hero-downloads {
+  align-items: center;
+}
+.VPContent.is-home:has(.product-home) .VPHero .actions,
+.VPContent.is-home:has(.product-home) .VPHero .hd-row {
+  justify-content: center;
+}
+.VPContent.is-home:has(.product-home) .VPHero .text {
+  font-family: var(--vp-font-family-base);
+  font-size: clamp(2.25rem, 5.1vw, 4.5rem);
+  font-weight: 670;
+  line-height: 1.14;
+}
+.VPContent.is-home:has(.product-home) .VPHero .tagline { margin-bottom: 24px; }

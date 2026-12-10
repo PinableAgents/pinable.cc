@@ -13,6 +13,7 @@ import ReleaseInfo from './components/ReleaseInfo.vue'
 import SectionRail from './components/SectionRail.vue'
 import SectionShell from './components/SectionShell.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import WorkLanding from './components/WorkLanding.vue'
 
 // tokens defines; docs and landing consume. Order is load-bearing.
 import './tokens.css'
@@ -55,5 +56,6 @@ export default {
     app.component('InstallGuide', InstallGuide)
     app.component('ReleaseInfo', ReleaseInfo)
     app.component('SectionShell', SectionShell)
+    app.component('WorkLanding', WorkLanding)
   },
 } satisfies Theme

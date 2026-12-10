@@ -1,17 +1,39 @@
+<script setup>
+import { ref } from 'vue'
+
+const previews = [
+  { title: '工作流与任务', asset: '4-workflow-tasks', alt: 'PinableDesktop 工作流任务界面，包含任务描述与执行操作' },
+  { title: '终端', asset: '5-terminal', alt: 'PinableDesktop 终端中的执行会话' },
+  { title: '执行记录', asset: '6-history', alt: 'PinableDesktop 历史执行记录列表' },
+]
+const current = ref(0)
+
+function onTabKey(event, index) {
+  const next = { ArrowLeft: (index + previews.length - 1) % previews.length, ArrowRight: (index + 1) % previews.length, Home: 0, End: previews.length - 1 }[event.key]
+  if (next === undefined) return
+  event.preventDefault()
+  current.value = next
+  event.currentTarget.parentElement.children[next].focus()
+}
+</script>
+
 <template>
   <div class="product-home">
     <section id="capabilities" class="product-section" aria-labelledby="desktop-title">
-      <figure class="product-evidence">
+      <div class="product-preview-tabs" role="tablist" aria-label="Desktop 界面预览">
+        <button v-for="(preview, i) in previews" :id="'desktop-preview-tab-' + i" :key="preview.asset" type="button"
+          role="tab" :aria-selected="current === i" :aria-controls="'desktop-preview-panel-' + i"
+          :tabindex="current === i ? 0 : -1" @click="current = i" @keydown="onTabKey($event, i)">{{ preview.title }}</button>
+      </div>
+      <figure v-for="(preview, i) in previews" v-show="current === i" :id="'desktop-preview-panel-' + i" :key="preview.asset"
+        class="product-evidence" role="tabpanel" :aria-labelledby="'desktop-preview-tab-' + i" tabindex="0">
         <div class="product-evidence-bar">
           <span class="product-label">PINABLEDESKTOP</span>
-          <span>工作流与任务</span>
+          <span>{{ preview.title }}</span>
         </div>
-        <img
-          src="/assets/functions/4-workflow-tasks.png"
-          alt="PinableDesktop 历史版本的工作流任务界面，包含任务列表和执行操作"
-          fetchpriority="high"
-        >
-        <figcaption>PinableDesktop 工作流实机截图 · 界面以下载版本为准</figcaption>
+        <img v-if="i === 0 || current === i" :src="'/assets/functions/' + preview.asset + '.png'"
+          :alt="preview.alt" :fetchpriority="i === 0 ? 'high' : 'auto'">
+        <figcaption>PinableDesktop 实机截图 · 界面以下载版本为准</figcaption>
       </figure>
 
       <div class="product-intro">
@@ -48,6 +70,13 @@
   margin: 0 auto;
 }
 .product-section { padding: 34px 0 70px; scroll-margin-top: 85px; }
+.product-preview-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.product-preview-tabs button {
+  min-height: 44px; padding: 0 15px; border-radius: 7px; color: var(--vp-c-text-2); cursor: pointer; font-size: .9rem;
+}
+.product-preview-tabs button:hover, .product-preview-tabs button[aria-selected='true'] {
+  color: var(--vp-c-text-1); background: var(--vp-c-bg-soft);
+}
 .product-evidence {
   margin: 0;
   overflow: hidden;

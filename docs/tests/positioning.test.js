@@ -15,9 +15,11 @@ test('home retains the capabilities deep link and separates Desktop from Work', 
 
 test('Desktop Team is not Work and connection proof is not an acceptance loop', () => {
   const desktop = read('../about.md')
-  const work = read('../work.md')
+  const work = read('../work.md') + read('../.vitepress/theme/components/WorkLanding.vue')
   for (const tier of ['Community', 'Pro', 'Power', 'Team']) assert.ok(desktop.includes(tier))
   assert.match(desktop, /不等于 PinableWork/)
-  assert.match(work, /可以验证.*设备配对、同步仓库清单、连接探测/)
+  assert.match(work, /可以验证.*设备配对、仓库清单同步和连接探测/)
   assert.match(work, /仍在验证.*人工验收.*回写 Work/)
+  assert.match(work, /layout: page/)
+  assert.match(work, /非实机画面/)
 })

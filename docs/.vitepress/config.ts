@@ -7,7 +7,7 @@ export default defineConfig({
   lang: 'zh-CN',
   base: '/',
 
-  appearance: 'light',
+  appearance: 'dark',
 
   cleanUrls: true,
   ignoreDeadLinks: true,
