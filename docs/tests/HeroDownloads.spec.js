@@ -35,7 +35,7 @@ describe('HeroDownloads', () => {
     const wrapper = mount(HeroDownloads)
 
     expect(wrapper.find('.hd-primary').attributes('href')).toBe(RELEASES_PAGE)
-    expect(wrapper.text()).toContain('下载 PinableAgents')
+    expect(wrapper.text()).toContain('下载 Desktop')
 
     resolveFetch({ ok: true, json: async () => makeFeed() })
     await flushPromises()
@@ -80,15 +80,23 @@ describe('HeroDownloads', () => {
     delete feed.platforms['linux-core']
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => feed }))
 
-    const wrapper = mount(HeroDownloads, { props: { startExpanded: true } })
+    const wrapper = mount(HeroDownloads)
     await flushPromises()
 
+    const other = wrapper.get('button.hd-toggle')
+    expect(other.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.find('.hd-list').exists()).toBe(false)
+    await other.trigger('click')
+    expect(other.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.find('.hd-list').exists()).toBe(true)
     const hrefs = wrapper.findAll('a').map((anchor) => anchor.attributes('href'))
     expect(hrefs.length).toBeGreaterThan(0)
     for (const href of hrefs) {
       expect(href).toMatch(/^https:\/\//)
     }
     expect(wrapper.text()).not.toContain('Linux')
+    await other.trigger('click')
+    expect(wrapper.find('.hd-list').exists()).toBe(false)
 
     wrapper.unmount()
   })

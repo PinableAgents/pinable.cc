@@ -9,10 +9,12 @@ import HomeExperience from './components/HomeExperience.vue'
 import HeroDownloads from './components/HeroDownloads.vue'
 import HeroMeta from './components/HeroMeta.vue'
 import InstallGuide from './components/InstallGuide.vue'
+import HeaderActions from './components/HeaderActions.vue'
 import ReleaseInfo from './components/ReleaseInfo.vue'
 import SectionRail from './components/SectionRail.vue'
 import SectionShell from './components/SectionShell.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import WorkLanding from './components/WorkLanding.vue'
 
 // tokens defines; docs and landing consume. Order is load-bearing.
 import './tokens.css'
@@ -40,9 +42,10 @@ export default {
     const isLanding = () => route.path === '/'
 
     return h(DefaultTheme.Layout, null, {
+      'nav-bar-content-after': () => h(HeaderActions),
       'doc-after': () => h(AdSlot),
-      'home-hero-actions-after': () => (isLanding() ? h(HeroDownloads) : null),
-      'home-hero-after': () => h(HeroMeta),
+      'home-hero-actions-after': () => (isLanding() ? h(HeroDownloads, { showWorkLink: true }) : null),
+      'home-hero-after': () => (isLanding() ? null : h(HeroMeta)),
       'layout-bottom': () => h('div', null, [h(SectionRail), h(SiteFooter)]),
     })
   },
@@ -55,5 +58,6 @@ export default {
     app.component('InstallGuide', InstallGuide)
     app.component('ReleaseInfo', ReleaseInfo)
     app.component('SectionShell', SectionShell)
+    app.component('WorkLanding', WorkLanding)
   },
 } satisfies Theme
