@@ -63,7 +63,7 @@
 /* The theme paints every one of these brand-blue on hover or when active. The
  * accent is reserved for the focus ring and in-prose links, so navigation
  * states stay neutral. Hover gets the stronger text colour; the current page
- * is marked by weight alone, matching the sidebar. */
+ * is marked by weight alone. */
 .VPNavBarMenuLink.VPNavBarMenuLink:hover,
 .VPNavBarMenuLink.VPNavBarMenuLink.active,
 .VPNavScreenMenuLink.VPNavScreenMenuLink:hover,
@@ -83,24 +83,11 @@
   font-weight: 600;
 }
 
-/* Finch-style persistent download action at the far right of the nav. */
-.VPNavBarMenuLink.VPNavBarMenuLink:last-child {
-  margin-left: 10px;
-  padding: 7px 14px;
-  border-radius: var(--pa-radius);
-  background: var(--vp-c-neutral);
-  color: var(--vp-c-neutral-inverse);
-}
-
-.VPNavBarMenuLink.VPNavBarMenuLink:last-child:hover {
-  background: var(--vp-c-text-1);
-  color: var(--vp-c-neutral-inverse);
-}
-
-/* Keep the Finch-style three-zone header on every page: brand at left,
-   navigation centered, controls at right. The search field belongs to the
-   documentation shell and breaks this alignment on marketing pages. */
-.VPNavBarSearch.VPNavBarSearch {
+/* Navigation shares the center of the bar; the actions stay in normal flow. */
+.VPNavBarSearch.VPNavBarSearch,
+.VPNavBarAppearance.VPNavBarAppearance,
+.VPNavBarExtra.VPNavBarExtra,
+.VPNavScreenAppearance.VPNavScreenAppearance {
   display: none;
 }
 
@@ -108,63 +95,26 @@
   position: relative;
   width: 100%;
   max-width: none;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-inline: clamp(4px, 2vw, 24px);
 }
 
-.VPNavBarMenu.VPNavBarMenu {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Theme toggle — positioned fixed right of center links, left of download button */
-.VPNavBarAppearance.VPNavBarAppearance {
-  position: fixed !important;
-  right: 100px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  z-index: 10;
-}
-
-/* Three-zone layout: brand left · links centered · download fixed right */
-.VPNavBar .content {
-  position: relative;
+.VPNavBar .content,
+.VPNavBar:not(.home.top) .content-body {
+  position: static;
 }
 
 .VPNavBarMenu.VPNavBarMenu {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 100%;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 0;
-  transform: none;
+  pointer-events: none;
 }
 
-/* "下载" — last nav item — breaks out of the centered menu and pins to the right edge */
-.VPNavBarMenu.VPNavBarMenu .VPNavBarMenuLink.VPNavBarMenuLink:last-child {
-  position: fixed !important;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%) !important;
-  margin: 0;
-  padding: 6px 16px;
-  min-height: 0;
-  line-height: 1.5;
-  font-size: 0.875rem;
-  z-index: 10;
+.VPNavBarMenu.VPNavBarMenu > * {
+  pointer-events: auto;
 }
 
 /* ========================================
@@ -406,43 +356,6 @@
 }
 
 /* ========================================
-   Sidebar
-   ======================================== */
-.VPSidebar.VPSidebar {
-  background: var(--vp-c-bg);
-  border-right: 1px solid var(--vp-c-border);
-  padding-top: 1rem;
-}
-
-.VPSidebarItem.VPSidebarItem > .item {
-  padding: 0.35rem 0.875rem;
-  border-radius: var(--pa-radius-sm);
-  border-left: 2px solid transparent;
-  transition: background-color var(--pa-transition), border-color var(--pa-transition);
-}
-
-.VPSidebarItem.VPSidebarItem > .item:hover {
-  background: var(--vp-c-bg-soft);
-  border-left-color: var(--vp-c-border);
-}
-
-.VPSidebarItem.VPSidebarItem .text {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--vp-c-text-1);
-}
-
-.VPSidebarItem.VPSidebarItem.is-active > .item {
-  background: var(--vp-c-bg-soft);
-  border-left-color: var(--vp-c-text-1);
-}
-
-.VPSidebarItem.VPSidebarItem.is-active > .item .text {
-  color: var(--vp-c-text-1);
-  font-weight: 600;
-}
-
-/* ========================================
    Content area
    ======================================== */
 /* Deliberately no `padding-top` here. The theme applies it only at >=960px,
@@ -451,10 +364,6 @@
  * `position: relative` on mobile and already occupies flow — does not need. */
 .VPContent {
   background: var(--vp-c-bg);
-}
-
-.VPContent.has-sidebar {
-  padding-left: var(--vp-sidebar-width);
 }
 
 /* Documentation measure. On the home layout the same element is a plain
@@ -698,10 +607,6 @@
 /* ========================================
    Appearance toggle & search
    ======================================== */
-.VPSwitchAppearance.VPSwitchAppearance {
-  border-radius: var(--pa-radius-sm);
-}
-
 .DocSearch-Button.DocSearch-Button {
   border-radius: var(--pa-radius);
   background: var(--vp-c-bg-soft);
@@ -737,14 +642,8 @@
    Responsive
    ======================================== */
 @media (max-width: 767px) {
-  /* Restore VitePress's hamburger and keep the desktop links/appearance
-     controls out of its viewport; the mobile menu renders both separately. */
   .VPNavBarMenu.VPNavBarMenu {
     display: none;
-  }
-
-  .VPNavBarAppearance.VPNavBarAppearance {
-    display: none !important;
   }
 }
 
@@ -763,14 +662,6 @@
 
   .VPContent:not(.is-home) .vp-doc h2 {
     font-size: 1.25rem;
-  }
-
-  .VPContent.has-sidebar {
-    padding-left: 0;
-  }
-
-  .VPSidebar {
-    display: none;
   }
 
   .VPFeatures {

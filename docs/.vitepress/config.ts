@@ -29,21 +29,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: 'Desktop', link: '/about' },
       { text: 'Work 企业版', link: '/work' },
-      { text: '下载', link: '/downloads' },
     ],
-
-    sidebar: {
-      '/': [
-        {
-          text: '快速链接',
-          items: [
-            { text: '首页', link: '/' },
-            { text: 'Desktop', link: '/about' },
-            { text: 'Work 企业版', link: '/work' },
-          ]
-        },
-      ],
-    },
 
     search: {
       provider: 'local',
