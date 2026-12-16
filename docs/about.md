@@ -1,11 +1,11 @@
 ---
 title: PinableDesktop
-description: PinableDesktop 个人研发工作台和授权能力对比。
+description: PinableDesktop 专注个人的创意。了解工作台和授权能力对比。
 ---
 
 # PinableDesktop
 
-个人研发工作台。从本地项目发起任务，用你选择的执行引擎和模型运行，在终端看进度，在 Git 里检查变更。
+**专注个人的创意。** 从本地项目发起任务，用你选择的执行引擎和模型运行，在终端看进度，在 Git 里检查变更。
 
 [下载 PinableDesktop](/downloads) · [了解 PinableWork 企业版](/work)
 

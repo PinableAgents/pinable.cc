@@ -37,7 +37,7 @@ function onTabKey(event, index) {
       </figure>
 
       <div class="product-intro">
-        <span class="product-label">01 / 个人研发</span>
+        <span class="product-label">01 / 个人创意</span>
         <h2 id="desktop-title">从本地任务，到可检查的结果</h2>
       </div>
       <ol class="product-steps" aria-label="PinableDesktop 个人研发流程">
@@ -50,9 +50,9 @@ function onTabKey(event, index) {
 
     <section class="product-section product-work" aria-labelledby="work-title">
       <div>
-        <span class="product-label">02 / 团队研发</span>
+        <span class="product-label">02 / 团队创意</span>
         <h2 id="work-title">PinableWork</h2>
-        <p>企业版协作入口。Work 管项目和仓库，Desktop 在开发设备执行，人对交付负责。</p>
+        <p>专注团队的创意。Work 管项目和仓库，Desktop 在开发设备执行，人对交付负责。</p>
         <a class="product-link" href="/work">了解 Work 企业版 <span aria-hidden="true">↗</span></a>
       </div>
       <dl class="product-boundaries">

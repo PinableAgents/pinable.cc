@@ -33,7 +33,7 @@ function move(event, index) {
   <main class="work-landing">
     <section class="work-hero" aria-labelledby="work-heading">
       <a class="work-badge" href="#work-progress">PinableWork <span>企业版</span> <span aria-hidden="true">→</span></a>
-      <h1 id="work-heading">团队派任务，<br class="work-break">人验收交付。</h1>
+      <h1 id="work-heading">专注团队的创意</h1>
       <p>Work 管理团队项目与仓库。Desktop 在开发设备本地执行。<br class="work-break">交付是否合格，由项目负责人决定。</p>
       <div class="work-actions">
         <a href="#work-demo">查看协作流程 <span aria-hidden="true">→</span></a>

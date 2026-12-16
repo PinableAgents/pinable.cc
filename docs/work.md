@@ -1,8 +1,8 @@
 ---
 layout: page
 sidebar: false
-title: Work 企业版
-description: PinableWork 面向团队的项目、设备和交付协作，与 PinableDesktop 分工。
+title: PinableWork
+description: PinableWork 专注团队的创意，帮助团队管理项目、设备与交付。
 ---
 
 <WorkLanding />
