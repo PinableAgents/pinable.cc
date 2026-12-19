@@ -1,9 +1,10 @@
 <script setup>
+import { productNav } from '../../product-nav.js'
+
 const year = new Date().getFullYear()
 
 const links = [
-  { text: '产品', href: '/about' },
-  { text: '功能', href: '/#capabilities' },
+  ...productNav.map(({ text, link }) => ({ text, href: link })),
   { text: '下载', href: '/downloads' },
   { text: '联系我们', href: 'https://github.com/PinableAgents/pinable.cc', rel: 'noreferrer' },
   { text: 'GitHub', href: 'https://github.com/PinableAgents', rel: 'noreferrer' },
@@ -17,9 +18,9 @@ const links = [
         <div class="sf-brand">
           <a href="/" class="sf-logo">
             <img src="/assets/images/logo.png" alt="" width="24" height="24">
-            PinableAgents
+            Pinable
           </a>
-          <p class="sf-desc">把 AI 研发变成可验证的交付。</p>
+          <p class="sf-desc">把活拆给 Agent，把交付和责任留给人。</p>
         </div>
 
         <nav aria-label="页脚导航">

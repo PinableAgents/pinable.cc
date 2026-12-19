@@ -1,11 +1,11 @@
 ---
-title: 下载 PinableAgents
-description: 获取 PinableAgents 的 macOS 与 Windows 桌面端，以及 Linux Core 运行包
+title: 下载 PinableDesktop
+description: 获取 PinableDesktop 的 macOS 与 Windows 桌面端，以及 Linux Core 运行包
 layout: home
 
 hero:
   name: "Downloads"
-  text: "选择适合你的 PinableAgents"
+  text: "选择适合你的 PinableDesktop"
   tagline: "从一个统一的下载入口获取桌面端与核心运行包，版本信息和校验值随发布清单自动更新。"
 ---
 
@@ -16,7 +16,7 @@ hero:
       <h2 id="downloads-title">下载最新版本</h2>
       <p>选择你的操作系统。推荐版本会根据当前设备自动显示。macOS 桌面端需要 macOS 12 或更高版本；Windows 提供便携版与安装程序；Linux 提供不含桌面界面的 Core 运行包。</p>
     </div>
-    <HeroDownloads :start-expanded="true" />
+    <HeroDownloads />
   </section>
 
   <section class="downloads-note">

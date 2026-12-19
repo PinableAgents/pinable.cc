@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
 import HeroMeta from '../.vitepress/theme/components/HeroMeta.vue'
 import HomeExperience from '../.vitepress/theme/components/HomeExperience.vue'
 import FeaturesSection from '../.vitepress/theme/components/FeaturesSection.vue'
@@ -64,17 +63,13 @@ describe('FeaturesSection product facts', () => {
 })
 
 describe('HomeExperience product facts', () => {
-  it('shows the five delivery stages and the four stable backends', async () => {
+  it('separates local execution from the team workflow and presents real evidence', () => {
     const wrapper = mount(HomeExperience)
-
-    await wrapper.findAll('.stage-button')[2].trigger('click')
-    await nextTick()
-    expect(wrapper.find('.panel-topbar code').text()).toBe(DELIVERY_STAGES.join(' → '))
-
-    const impact = wrapper.find('.impact-item')
-    expect(impact.find('strong').text()).toContain(`${STABLE_BACKENDS.length} 个内置 AI 后端`)
-    expect(impact.text()).toContain('deepseek（实验）')
-
+    expect(wrapper.find('#capabilities').exists()).toBe(true)
+    expect(wrapper.findAll('.product-steps li')).toHaveLength(3)
+    expect(wrapper.get('figure img').attributes('src')).toBe('/assets/functions/4-workflow-tasks.png')
+    expect(wrapper.get('a[href="/work"]').isVisible()).toBe(true)
+    expect(wrapper.text()).toContain('仍在验证')
     wrapper.unmount()
   })
 })
