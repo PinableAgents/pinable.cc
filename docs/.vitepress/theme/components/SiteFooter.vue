@@ -6,7 +6,7 @@ const year = new Date().getFullYear()
 const links = [
   ...productNav.map(({ text, link }) => ({ text, href: link })),
   { text: '下载', href: '/downloads' },
-  { text: '联系我们', href: 'https://github.com/PinableAgents/pinable.cc', rel: 'noreferrer' },
+  { text: '官网源码', href: 'https://github.com/PinableAgents/pinable.cc', rel: 'noreferrer' },
   { text: 'GitHub', href: 'https://github.com/PinableAgents', rel: 'noreferrer' },
 ]
 </script>
@@ -20,7 +20,6 @@ const links = [
             <img src="/assets/images/logo.png" alt="" width="24" height="24">
             Pinable
           </a>
-          <p class="sf-desc">把活拆给 Agent，把交付和责任留给人。</p>
         </div>
 
         <nav aria-label="页脚导航">

@@ -31,11 +31,10 @@ describe('product facts', () => {
     assert.match(read('../downloads.md'), /Linux Core 运行包/)
   })
 
-  it('keeps the Desktop overview linked to eight real screenshots', () => {
-    const carousel = read('../.vitepress/theme/components/FunctionCarousel.vue')
-    const slides = carousel.match(/src: '\/assets\/functions\//g) ?? []
-    assert.equal(slides.length, 8)
-    assert.match(read('../about.md'), /实机界面参考/)
-    assert.match(read('../about.md'), /<FunctionCarousel \/>/)
+  it('shows current Windows screenshots and not the archived carousel', () => {
+    const desktop = read('../.vitepress/theme/components/DesktopOverview.vue')
+    assert.match(desktop, /media.screenshots.tasks/)
+    assert.match(desktop, /media.screenshots.git/)
+    assert.doesNotMatch(desktop, /FunctionCarousel|以往版本/)
   })
 })

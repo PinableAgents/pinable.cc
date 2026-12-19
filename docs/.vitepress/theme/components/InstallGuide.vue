@@ -19,8 +19,8 @@ const GUIDES = [
     targetKey: 'darwin',
     fallbackName: 'PinableAgents-mac.dmg',
     steps: [
-      '打开 PinableAgents-mac.dmg，把 PinableAgents 拖入「应用程序」。',
-      '首次启动若提示无法验证开发者，在「系统设置 → 隐私与安全性」中选择仍要打开。',
+      '打开下载的 .dmg，将应用拖入「应用程序」；如果下载的是 .zip，先解压。',
+      '如果系统提示来源无法验证，先核对下载来源和文件校验值。',
       '打开终端，进入下载文件所在目录后运行下面的校验命令。',
     ],
     command: (name) => `shasum -a 256 "${name}"`,
@@ -31,8 +31,8 @@ const GUIDES = [
     targetKey: 'windows',
     fallbackName: 'PinableAgents-win-portable.zip',
     steps: [
-      '把 PinableAgents-win-portable.zip 解压到任意目录。',
-      '双击 PinableAgents.exe 启动；如果 SmartScreen 拦截，选择「更多信息 → 仍要运行」。',
+      '便携版 .zip：先解压，再运行目录中的应用。',
+      '安装程序 .exe：运行下载的安装程序，按提示完成安装。',
       '打开 PowerShell，进入下载文件所在目录后运行下面的校验命令。',
     ],
     command: (name) => `Get-FileHash ".\\${name}" -Algorithm SHA256`,
@@ -43,7 +43,7 @@ const GUIDES = [
     targetKey: 'linux-core',
     fallbackName: 'pinable-linux-core.tar.gz',
     steps: [
-      '解压 pinable-linux-core.tar.gz，例如运行 tar -xzf pinable-linux-core.tar.gz。',
+      '解压下载的 .tar.gz。',
       '进入解压目录，按包内说明启动 Linux Core 运行包。',
       '打开终端，进入下载文件所在目录后运行下面的校验命令。',
     ],

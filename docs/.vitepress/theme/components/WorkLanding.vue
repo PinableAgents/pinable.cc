@@ -12,11 +12,6 @@ const steps = [
     ['02', '选择本地根目录', 'Desktop 不需要手动填写每一个仓库'],
     ['03', '同步清单', '同步后在本机检查仓库及对应工作目录'],
   ] },
-  { id: 'review', title: '交付验收', owner: '项目负责人', name: '从派单到验收回写 · 待验证', rows: [
-    ['01', '团队派单', '在 Work 说明工作内容与交付要求'],
-    ['02', '设备执行', 'Desktop 在本地工作区执行并整理交付证据'],
-    ['03', '人工验收', '负责人检查变更、验证结果，再决定是否验收'],
-  ] },
 ]
 const selected = ref(0)
 const pick = (index) => { selected.value = index }
@@ -32,9 +27,9 @@ function move(event, index) {
 <template>
   <main class="work-landing">
     <section class="work-hero" aria-labelledby="work-heading">
-      <a class="work-badge" href="#work-progress">PinableWork <span>企业版</span> <span aria-hidden="true">→</span></a>
+      <span class="work-badge">PinableWork</span>
       <h1 id="work-heading">专注团队的创意</h1>
-      <p>Work 管理团队项目与仓库。Desktop 在开发设备本地执行。<br class="work-break">交付是否合格，由项目负责人决定。</p>
+      <p>Work 定义团队项目和仓库清单，Desktop 把工作区同步到本地。</p>
       <div class="work-actions">
         <a href="#work-demo">查看协作流程 <span aria-hidden="true">→</span></a>
         <a href="/downloads">下载 PinableDesktop</a>
@@ -63,11 +58,8 @@ function move(event, index) {
     </section>
 
     <section id="work-progress" class="work-progress" aria-labelledby="work-progress-title">
-      <h2 id="work-progress-title">接入进度</h2>
-      <div class="work-progress-grid">
-        <article><span>可以验证</span><h3>设备接入与仓库同步</h3><p>支持设备配对、仓库清单同步和连接探测。探测通过只说明连接正常。</p></article>
-        <article><span>仍在验证</span><h3>团队派单到验收回写</h3><p>Work 派单 → Desktop 本地执行 → 人工验收 → 结果回写 Work。暂不作为已上线的一键流程。</p></article>
-      </div>
+      <h2 id="work-progress-title">交付验收仍在验证</h2>
+      <p>设备连通不代表任务已完成。团队派单、人工验收与结果回写 Work 尚未作为完整流程上线。</p>
     </section>
   </main>
 </template>

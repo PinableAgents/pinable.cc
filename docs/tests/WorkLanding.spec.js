@@ -4,13 +4,11 @@ import WorkLanding from '../.vitepress/theme/components/WorkLanding.vue'
 import HomeExperience from '../.vitepress/theme/components/HomeExperience.vue'
 
 describe('interactive product evidence', () => {
-  it('shows different actual Desktop screenshots when selecting a tab', async () => {
+  it('uses one current Windows workbench screenshot on the homepage', () => {
     const page = mount(HomeExperience)
-    const terminal = page.get('[id="desktop-preview-tab-1"]')
-    await terminal.trigger('click')
-    expect(terminal.attributes('aria-selected')).toBe('true')
-    expect(page.get('#desktop-preview-panel-1 img').attributes('src')).toBe('/assets/functions/5-terminal.png')
-    expect(page.get('#desktop-preview-panel-0').isVisible()).toBe(false)
+    expect(page.get('#capabilities img').attributes('src')).toBe('/media/windows/tasks.webp')
+    expect(page.findAll('#capabilities img[src="/media/windows/tasks.webp"]')).toHaveLength(1)
+    expect(page.html()).not.toContain('/assets/functions/')
     page.unmount()
   })
 
@@ -18,9 +16,9 @@ describe('interactive product evidence', () => {
     const page = mount(WorkLanding)
     const pair = page.get('#work-tab-pair')
     await pair.trigger('keydown', { key: 'End' })
-    expect(page.get('#work-tab-review').attributes('aria-selected')).toBe('true')
-    expect(page.get('#work-panel-review').text()).toContain('待验证')
-    expect(page.get('#work-panel-review').text()).toContain('非实机画面')
+    expect(page.get('#work-tab-repos').attributes('aria-selected')).toBe('true')
+    expect(page.get('#work-progress').text()).toContain('仍在验证')
+    expect(page.get('#work-panel-repos').text()).toContain('非实机画面')
     expect(page.get('#work-panel-pair').isVisible()).toBe(false)
     page.unmount()
   })

@@ -1,0 +1,140 @@
+{
+  "screenshots": {
+    "tasks": {
+      "src": "/media/windows/tasks.webp",
+      "width": 1260,
+      "height": 784,
+      "altZh": "Windows 工作台中的雾港关卡任务描述和执行引擎选项",
+      "altEn": "Mist Harbor task description and execution engine options in the Windows workbench",
+      "kind": "native",
+      "appearance": "dark"
+    },
+    "git": {
+      "src": "/media/windows/git.webp",
+      "width": 1600,
+      "height": 820,
+      "altZh": "PinableGit 显示雾港示例仓库的灯塔配色与雾效改动",
+      "altEn": "PinableGit shows the beacon palette and fog changes in the Mist Harbor demo repository",
+      "kind": "native",
+      "appearance": "dark"
+    },
+    "terminal": {
+      "src": "/media/windows/terminal.webp",
+      "kind": "legacy",
+      "width": 1600,
+      "height": 1250,
+      "altZh": "终端中显示任务执行会话",
+      "altEn": "Task session shown in the terminal",
+      "appearance": "dark"
+    },
+    "history": {
+      "src": "/media/windows/history.webp",
+      "kind": "legacy",
+      "width": 1600,
+      "height": 1250,
+      "altZh": "Desktop 的执行记录列表",
+      "altEn": "Desktop run history list",
+      "appearance": "dark"
+    },
+    "proxy": {
+      "src": "/media/windows/proxy.webp",
+      "kind": "render",
+      "width": 900,
+      "height": 700,
+      "altZh": "算力池添加 API 账号时的提供商选择",
+      "altEn": "Provider selector when adding an API account to the compute pool",
+      "appearance": "dark"
+    },
+    "log": {
+      "src": "/media/windows/log.webp",
+      "kind": "render",
+      "width": 1120,
+      "height": 660,
+      "altZh": "本地日志查看器中的雾港示例日志",
+      "altEn": "Mist Harbor sample logs in the local log viewer",
+      "appearance": "dark"
+    },
+    "web": {
+      "src": "/media/windows/web.webp",
+      "kind": "render",
+      "width": 1120,
+      "height": 700,
+      "altZh": "PinableWeb 本地目录与服务管理界面",
+      "altEn": "PinableWeb local directory and service controls",
+      "appearance": "dark"
+    },
+    "memory": {
+      "src": "/media/windows/memory.webp",
+      "kind": "render",
+      "width": 720,
+      "height": 510,
+      "altZh": "记忆工作台的经验库",
+      "altEn": "Experience library in the Memory workbench",
+      "appearance": "dark"
+    },
+    "analysis": {
+      "src": "/media/windows/analysis.webp",
+      "kind": "render",
+      "width": 1600,
+      "height": 1075,
+      "altZh": "分析工作台的会话与用量概览",
+      "altEn": "Session and usage overview in the Analysis workbench",
+      "appearance": "dark"
+    },
+    "art": {
+      "src": "/media/windows/art.webp",
+      "kind": "render",
+      "width": 1200,
+      "height": 760,
+      "altZh": "PinableArt 图库与作品列表",
+      "altEn": "PinableArt gallery and artwork list",
+      "appearance": "dark"
+    },
+    "model": {
+      "src": "/media/windows/model.webp",
+      "kind": "native",
+      "width": 1600,
+      "height": 860,
+      "altZh": "PinableModel 的生成工作区与提供商设置",
+      "altEn": "PinableModel generation workspace and provider choices",
+      "appearance": "dark"
+    },
+    "audio": {
+      "src": "/media/windows/audio.webp",
+      "kind": "render",
+      "width": 1100,
+      "height": 760,
+      "altZh": "PinableAudio 深色创作台中的雾港音频示例",
+      "altEn": "Mist Harbor audio example in the dark PinableAudio creation workbench",
+      "appearance": "dark"
+    },
+    "remote": {
+      "src": "/media/windows/remote.webp",
+      "kind": "render",
+      "width": 800,
+      "height": 600,
+      "altZh": "远程桌面的示例设备列表",
+      "altEn": "Sample device list in Remote Desktop",
+      "appearance": "dark"
+    },
+    "database": {
+      "src": "/media/windows/database.webp",
+      "kind": "reference",
+      "width": 1600,
+      "height": 1000,
+      "altZh": "数据库工作台的示例表和查询结果",
+      "altEn": "Sample tables and query results in the Database workbench",
+      "appearance": "dark"
+    },
+    "oss": {
+      "src": "/media/windows/oss.webp",
+      "kind": "render",
+      "width": 1140,
+      "height": 710,
+      "altZh": "PinableOSS 的示例存储桶与文件列表",
+      "altEn": "Sample bucket and object list in PinableOSS",
+      "appearance": "dark"
+    }
+  },
+  "video": null
+}

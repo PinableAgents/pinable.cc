@@ -66,10 +66,10 @@ describe('HomeExperience product facts', () => {
   it('separates local execution from the team workflow and presents real evidence', () => {
     const wrapper = mount(HomeExperience)
     expect(wrapper.find('#capabilities').exists()).toBe(true)
-    expect(wrapper.findAll('.product-steps li')).toHaveLength(3)
-    expect(wrapper.get('figure img').attributes('src')).toBe('/assets/functions/4-workflow-tasks.png')
+    expect(wrapper.get('#desktop-title').text()).toBe('在本地项目里发起任务')
+    expect(wrapper.get('figure img').attributes('src')).toBe('/media/windows/tasks.webp')
     expect(wrapper.get('a[href="/work"]').isVisible()).toBe(true)
-    expect(wrapper.text()).toContain('仍在验证')
+    expect(wrapper.text()).toContain('已配对的 Desktop')
     wrapper.unmount()
   })
 })

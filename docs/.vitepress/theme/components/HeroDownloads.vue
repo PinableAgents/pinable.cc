@@ -21,7 +21,7 @@ import { detectPlatform } from '../lib/platform.js'
  * fallback in place.
  */
 
-defineProps({ showWorkLink: { type: Boolean, default: false } })
+const props = defineProps({ showWorkLink: { type: Boolean, default: false }, compact: { type: Boolean, default: false } })
 const feed = ref(null)
 const expanded = ref(false)
 
@@ -41,6 +41,8 @@ const primaryUrl = computed(() => primaryTarget.value?.url || RELEASES_PAGE)
 const primaryLabel = computed(() =>
   primaryTarget.value ? `下载 Desktop · ${primaryTarget.value.label}` : '下载 Desktop',
 )
+
+const showPlatformFirst = computed(() => props.compact && !primaryTarget.value && available.value.length > 0)
 
 const primaryHint = computed(() => primaryTarget.value?.hint ?? '')
 
@@ -79,8 +81,8 @@ onMounted(async () => {
 <template>
   <div id="download" class="hero-downloads">
     <div class="hd-row">
-      <a class="hd-primary" :href="primaryUrl" rel="noreferrer">
-        <span class="hd-primary-label">{{ primaryLabel }}</span>
+      <a v-if="!showPlatformFirst" class="hd-primary" :href="primaryUrl" rel="noreferrer">
+        <span class="hd-primary-label">{{ compact && !primaryTarget ? '查看发布包' : primaryLabel }}</span>
         <span v-if="primaryHint" class="hd-primary-hint">{{ primaryHint }}</span>
       </a>
 
@@ -90,10 +92,10 @@ onMounted(async () => {
         v-if="alternatives.length"
         type="button"
         class="hd-toggle"
-        :aria-expanded="expanded"
+        :aria-expanded="expanded" :class="{ 'hd-primary': showPlatformFirst }"
         @click="expanded = !expanded"
       >
-        其他平台
+        {{ showPlatformFirst ? '选择平台' : '其他平台' }}
         <span aria-hidden="true" class="hd-caret">{{ expanded ? '−' : '+' }}</span>
       </button>
     </div>
@@ -110,7 +112,7 @@ onMounted(async () => {
 
     <p v-if="version" class="hd-note">
       <span class="hd-version">{{ version }}</span>
-      <template v-if="primarySha">
+      <template v-if="primarySha && !compact">
         <span class="hd-sep" aria-hidden="true">·</span>
         <span>sha256 {{ primarySha }}…</span>
       </template>

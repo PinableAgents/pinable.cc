@@ -404,70 +404,47 @@
   margin-top: 8px;
 }
 
-/* Downloads page */
+/* Downloads page: one action up front; guidance stays within reach. */
 .vp-doc .downloads-page {
   width: min(var(--pa-page-width), 100% - var(--pa-gutter));
   margin: 0 auto;
-  padding: 16px 0 104px;
+  padding: clamp(40px, 8vw, 96px) 0 clamp(52px, 8vw, 96px);
 }
 
 .vp-doc .downloads-panel {
-  max-width: 760px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: clamp(28px, 5vw, 56px);
-  border: 1px solid var(--vp-c-border);
-  border-radius: var(--pa-radius-lg);
-  background: var(--vp-c-bg-elv);
+  text-align: center;
 }
 
-.vp-doc .downloads-panel-head h2 {
-  margin: 0 0 12px;
-  font-family: var(--pa-font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.12;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-}
-
-.vp-doc .downloads-panel-head p,
-.vp-doc .downloads-note p {
+.vp-doc .downloads-panel h1 {
   margin: 0;
-  color: var(--vp-c-text-2);
-  line-height: 1.75;
+  font-size: clamp(2rem, 5.6vw, 3.85rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .vp-doc .downloads-panel .hero-downloads {
-  align-items: stretch;
-  margin-top: 36px;
+  align-items: center;
+  margin-top: 24px;
 }
 
-.vp-doc .downloads-panel .hd-row {
-  justify-content: flex-start;
-}
+.vp-doc .downloads-panel .hd-row { justify-content: center; }
+.vp-doc .downloads-panel .hd-list { width: 100%; text-align: left; }
 
-.vp-doc .downloads-panel .hd-list {
-  width: 100%;
-}
+.vp-doc .downloads-help { max-width: 800px; margin: clamp(36px, 7vw, 68px) auto 0; }
 
 .vp-doc .downloads-note {
-  max-width: 760px;
-  margin: 48px auto 0;
-  padding-top: 28px;
   border-top: 1px solid var(--vp-c-border);
 }
 
-.vp-doc .downloads-note a {
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--vp-c-text-1);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.vp-doc .downloads-note a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+.vp-doc .downloads-note[open] { padding-bottom: 20px; }
+.vp-doc .downloads-note summary { min-height: 48px; padding: 12px 0; cursor: pointer; font-weight: 600; }
+.vp-doc .downloads-note summary:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+.vp-doc .downloads-note summary::marker { color: var(--vp-c-text-2); }
+.vp-doc .downloads-note > p { margin: 0 0 12px; color: var(--vp-c-text-2); }
+.vp-doc .downloads-note > a { display: inline-block; margin-top: 14px; }
 
 /* ========================================
    Responsive

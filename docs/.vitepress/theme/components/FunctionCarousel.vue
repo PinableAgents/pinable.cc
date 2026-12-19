@@ -10,6 +10,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
  * scoped (it used to be a global stylesheet rule).
  */
 
+const props = defineProps({ autoplay: { type: Boolean, default: true } })
+
 const slides = [
   { src: '/assets/functions/1-provider.png', alt: 'AI 提供商配置界面' },
   { src: '/assets/functions/2-workflow.png', alt: '工作流列表界面' },
@@ -47,7 +49,7 @@ function clearAutoplay() {
 
 function scheduleAutoplay() {
   clearAutoplay()
-  if (hasEnded.value || isDragging.value) return
+  if (!props.autoplay || hasEnded.value || isDragging.value) return
   autoplayTimer = window.setTimeout(() => advance(), AUTOPLAY_DELAY)
 }
 

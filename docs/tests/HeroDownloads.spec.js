@@ -116,3 +116,39 @@ describe('HeroDownloads', () => {
     wrapper.unmount()
   })
 })
+
+describe('compact download page', () => {
+  it('prioritises the Windows package without showing its checksum upfront', async () => {
+    setPlatform('Win32')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => makeFeed() }))
+    const wrapper = mount(HeroDownloads, { props: { compact: true } })
+    await flushPromises()
+    expect(wrapper.get('a.hd-primary').attributes('href')).toBe(latest.platforms.windows.url)
+    expect(wrapper.find('.hd-list').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('sha256')
+    await wrapper.get('button.hd-toggle').trigger('click')
+    expect(wrapper.get('.hd-list').text()).toContain('macOS')
+    wrapper.unmount()
+  })
+
+  it('asks mobile visitors to choose a platform instead of guessing', async () => {
+    Object.defineProperty(navigator, 'userAgent', { value: 'iPhone', configurable: true })
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => makeFeed() }))
+    const wrapper = mount(HeroDownloads, { props: { compact: true } })
+    await flushPromises()
+    expect(wrapper.find('a.hd-primary').exists()).toBe(false)
+    expect(wrapper.get('button.hd-primary').text()).toContain('选择平台')
+    await wrapper.get('button.hd-primary').trigger('click')
+    expect(wrapper.get('.hd-list').text()).toContain('Windows')
+    wrapper.unmount()
+  })
+
+  it('preserves the releases fallback when the feed fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false }))
+    const wrapper = mount(HeroDownloads, { props: { compact: true } })
+    await flushPromises()
+    expect(wrapper.get('a.hd-primary').attributes('href')).toBe(RELEASES_PAGE)
+    expect(wrapper.get('a.hd-primary').text()).toBe('查看发布包')
+    wrapper.unmount()
+  })
+})
