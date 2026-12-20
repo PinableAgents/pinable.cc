@@ -40,13 +40,14 @@ export default {
   Layout: () => {
     const route = useRoute()
     const isLanding = () => route.path === '/'
+    const isDesktop = () => /^\/desktop(?:\.html)?\/?$/.test(route.path)
     const isDownloads = () => /^\/downloads(?:\.html)?\/?$/.test(route.path)
 
     return h(DefaultTheme.Layout, null, {
       'nav-bar-content-after': () => h(HeaderActions),
       'doc-after': () => h(AdSlot),
       'home-hero-actions-after': () => (isLanding() ? h(HeroDownloads, { showWorkLink: true }) : null),
-      'home-hero-after': () => ((isLanding() || isDownloads()) ? null : h(HeroMeta)),
+      'home-hero-after': () => ((isLanding() || isDesktop() || isDownloads()) ? null : h(HeroMeta)),
       'layout-bottom': () => h('div', null, [h(SectionRail), h(SiteFooter)]),
     })
   },

@@ -4,7 +4,7 @@ const pillars = [
     id: 'desktop',
     name: 'Pinable Desktop',
     description: '面向个人的 AI 研发工作台。',
-    href: '/about',
+    href: '/desktop',
     link: '了解产品',
   },
   {

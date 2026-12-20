@@ -12,7 +12,7 @@ const workbench = media.screenshots.tasks
     <section id="capabilities" class="product-section" aria-labelledby="desktop-title">
       <header class="product-intro">
         <h2 id="desktop-title">在本地项目里发起任务</h2>
-        <a class="product-link" :href="withBase('/about')">查看 Desktop 工作流与版本 <span aria-hidden="true">↗</span></a>
+        <a class="product-link" :href="withBase('/desktop')">查看 Desktop 工作流与版本 <span aria-hidden="true">↗</span></a>
       </header>
       <figure v-if="workbench" class="product-evidence">
         <a :href="withBase(workbench.src)" aria-label="查看工作台原图">
