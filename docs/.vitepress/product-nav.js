@@ -1,5 +1,5 @@
 export const productNav = [
   { text: '首页', link: '/' },
-  { text: 'PinableDesktop', link: '/about' },
+  { text: 'Desktop', link: '/desktop' },
   { text: 'PinableWork', link: '/work' },
 ]

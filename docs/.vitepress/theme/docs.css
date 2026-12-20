@@ -161,12 +161,12 @@
   overflow: hidden;
 }
 
-.VPContent.is-home:has(.product-home) .VPHero {
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero {
   padding: clamp(60px, 7vw, 100px) 0 clamp(28px, 4vw, 56px);
   border-bottom: 0;
 }
 
-.VPContent.is-home:has(.product-home) .VPHero::before { display: none; }
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero::before { display: none; }
 
 /* Full-page dot grid — both halves, no mask */
 .VPContent.is-home .VPHero::before {
@@ -704,27 +704,27 @@
   overflow-x: auto;
 }
 
-/* Product landing only: centered headline and download actions, without affecting docs. */
-.VPContent.is-home:has(.product-home) .VPHero .main {
+/* Shared homepage and Desktop hero; other pages keep their own layout. */
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero .main {
   max-width: 1080px;
   margin: 0 auto;
   text-align: center;
 }
-.VPContent.is-home:has(.product-home) .VPHero .heading,
-.VPContent.is-home:has(.product-home) .VPHero .hero-downloads {
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero .heading,
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero .hero-downloads {
   align-items: center;
 }
-.VPContent.is-home:has(.product-home) .VPHero .actions,
-.VPContent.is-home:has(.product-home) .VPHero .hd-row {
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero .actions,
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero .hd-row {
   justify-content: center;
 }
-.VPContent.is-home:has(.product-home) .VPHero .text {
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero .text {
   font-family: var(--vp-font-family-base);
   font-size: clamp(2.25rem, 5.1vw, 4.5rem);
   font-weight: 670;
   line-height: 1.14;
 }
-.VPContent.is-home:has(.product-home) .VPHero .tagline { margin: 20px auto 24px; text-align: center; }
+.VPContent.is-home:has(:is(.product-home, .desktop-overview)) .VPHero .tagline { margin: 20px auto 24px; text-align: center; }
 
 @media (max-width: 767px) {
   /* A filter on the nav would contain the fixed VitePress menu in the top bar. */

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { productNav } from '../.vitepress/product-nav.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
@@ -16,7 +17,7 @@ test('home retains the capabilities deep link and separates Desktop from Work', 
 })
 
 test('Desktop Enterprise is not Work and connection proof is not an acceptance loop', () => {
-  const desktop = read('../about.md') + read('../.vitepress/theme/components/DesktopOverview.vue')
+  const desktop = read('../desktop.md') + read('../.vitepress/theme/components/DesktopOverview.vue')
   const work = read('../work.md') + read('../.vitepress/theme/components/WorkLanding.vue')
   for (const tier of ['COMMUNITY', 'PRO', 'ENTERPRISE']) assert.ok(desktop.includes(tier))
   assert.match(desktop, /专注个人的创意/)
@@ -36,4 +37,13 @@ test('download and licensing stay separate', () => {
   assert.match(desktop, /<summary>管理已有授权<\/summary>/)
   assert.match(desktop, /打开「许可证管理」/)
   assert.doesNotMatch(desktop, /license-login|恢复授权|转移授权/)
+})
+
+test('Desktop has a canonical route and old links keep their query and section', () => {
+  assert.deepEqual(productNav.find(({ link }) => link === '/desktop'), { text: 'Desktop', link: '/desktop' })
+  assert.equal(productNav.some(({ link }) => link === '/about'), false)
+  assert.match(read('../.vitepress/theme/components/HomeExperience.vue'), /withBase\('\/desktop'\)/)
+  assert.match(read('../desktop.md'), /href: https:\/\/pinable\.cc\/desktop/)
+  assert.match(read('../about.md'), /desktopPath \+ window\.location\.search \+ window\.location\.hash/)
+  assert.match(read('../public/sitemap.xml'), /<loc>https:\/\/pinable\.cc\/desktop<\/loc>/)
 })
