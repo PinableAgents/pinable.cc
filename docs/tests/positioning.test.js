@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { productNav } from '../.vitepress/product-nav.js'
+import { licensePurchase, productNav } from '../.vitepress/product-nav.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
@@ -46,4 +46,13 @@ test('Desktop has a canonical route and old links keep their query and section',
   assert.match(read('../desktop.md'), /href: https:\/\/pinable\.cc\/desktop/)
   assert.match(read('../about.md'), /desktopPath \+ window\.location\.search \+ window\.location\.hash/)
   assert.match(read('../public/sitemap.xml'), /<loc>https:\/\/pinable\.cc\/desktop<\/loc>/)
+})
+
+test('license purchases go directly to the Pinable store, not the downloads page', () => {
+  assert.deepEqual(licensePurchase, { text: '购买授权', link: 'https://license.pinable.cc' })
+  assert.ok(productNav.includes(licensePurchase))
+  const desktop = read('../.vitepress/theme/components/DesktopOverview.vue')
+  assert.match(desktop, /:href="licensePurchase\.link"/)
+  assert.match(desktop, /\{\{ licensePurchase\.text \}\}/)
+  assert.doesNotMatch(read('../downloads.md'), /license\.pinable\.cc/)
 })
