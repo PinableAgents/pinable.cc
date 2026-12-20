@@ -25,7 +25,7 @@ const workbench = media.screenshots.tasks
     <ProductTour :lang="lang" :base="base" />
 
     <section class="product-section product-work" aria-labelledby="work-title">
-      <h2 id="work-title">PinableWork · 专注团队的创意</h2>
+      <h2 id="work-title">PinableWork · 专注团队创意</h2>
       <p>管理团队项目和仓库清单，将工作区同步到已配对的 Desktop。</p>
       <p>设备配对与仓库同步不代表交付完成。团队派单、人工验收与结果回写仍在验证。</p>
       <a class="product-link" href="/work">了解 Work <span aria-hidden="true">↗</span></a>
