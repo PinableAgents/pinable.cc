@@ -1,5 +1,6 @@
 <script setup>
 import { withBase } from 'vitepress'
+import { licensePurchase } from '../../product-nav.js'
 import media from '../lib/windows-media.json'
 
 const workbench = media.screenshots.tasks
@@ -56,7 +57,10 @@ const editions = [
     <section class="desktop-section" aria-labelledby="editions-heading">
       <header class="section-heading">
         <p class="desktop-kicker">03 / 功能与版本</p>
-        <h2 id="editions-heading">版本与功能</h2>
+        <div class="desktop-editions-heading">
+          <h2 id="editions-heading">版本与功能</h2>
+          <a class="desktop-purchase" :href="licensePurchase.link">{{ licensePurchase.text }} <span aria-hidden="true">↗</span></a>
+        </div>
         <p>以下为开发版功能分级；已安装版本以应用内许可证管理为准。</p>
       </header>
       <ul class="desktop-editions" aria-label="PinableDesktop 版本">
@@ -100,6 +104,15 @@ const editions = [
 .desktop-steps li + li, .desktop-editions li + li { border-left: 1px solid var(--vp-c-border); }
 .desktop-overview .desktop-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: clamp(24px, 4vw, 52px); }
 .desktop-review .section-heading { margin: 0; }
+.desktop-editions-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; }
+.desktop-overview .desktop-purchase {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
 .desktop-overview .edition-tools { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--vp-c-border); color: var(--vp-c-text-1); }
 .desktop-overview .desktop-more { margin-top: 18px; font-size: .9rem; }
 .desktop-overview a:not(.desktop-shot a) { text-underline-offset: 4px; }
