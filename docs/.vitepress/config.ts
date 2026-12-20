@@ -3,7 +3,7 @@ import { productNav } from './product-nav.js'
 
 export default defineConfig({
   title: 'Pinable',
-  description: 'PinableDesktop 专注个人的创意，PinableWork 专注团队的创意。把活拆给 Agent，把交付和责任留给人。',
+  description: 'PinableDesktop 专注个人创意，PinableWork 专注团队创意。把活拆给 Agent，把交付和责任留给人。',
 
   lang: 'zh-CN',
   base: '/',
