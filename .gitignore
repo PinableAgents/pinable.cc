@@ -1,0 +1,16 @@
+# Pinable shared local files
+.codegraph/
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+.env.local
+.env.*.local
+
+.chatgame
+.claude/do-tasks
+.code-review
+docs/node_modules
+.claude
+docs/.vitepress/cache
+docs/.vitepress/dist
+.env

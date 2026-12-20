@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
+
+test('home retains the capabilities deep link and separates Desktop from Work', () => {
+  const home = read('../index.md') + read('../.vitepress/theme/components/HomeExperience.vue')
+  assert.match(home, /id="capabilities"/)
+  assert.match(home, /text: "专注个人的创意"/)
+  assert.match(home, /专注团队的创意/)
+  assert.match(home, /href="\/work"/)
+  assert.match(home, /设备配对与仓库同步不代表交付完成.*结果回写仍在验证/)
+  assert.doesNotMatch(home, /一键验收|assets.functions/)
+  assert.doesNotMatch(home, /用户声音/)
+})
+
+test('Desktop Enterprise is not Work and connection proof is not an acceptance loop', () => {
+  const desktop = read('../about.md') + read('../.vitepress/theme/components/DesktopOverview.vue')
+  const work = read('../work.md') + read('../.vitepress/theme/components/WorkLanding.vue')
+  for (const tier of ['COMMUNITY', 'PRO', 'ENTERPRISE']) assert.ok(desktop.includes(tier))
+  assert.match(desktop, /专注个人的创意/)
+  assert.match(desktop, /不等于 PinableWork/)
+  assert.match(work, /<h1 id="work-heading">专注团队的创意<\/h1>/)
+  assert.match(work, /配对设备/)
+  assert.match(work, /同步仓库/)
+  assert.match(work, /仍在验证[\s\S]*人工验收.*回写 Work/)
+  assert.match(work, /layout: page/)
+  assert.match(work, /非实机画面/)
+})
+
+test('download and licensing stay separate', () => {
+  const downloads = read('../downloads.md')
+  const desktop = read('../.vitepress/theme/components/DesktopOverview.vue')
+  assert.doesNotMatch(downloads, /license-login|许可证|授权/)
+  assert.match(desktop, /<summary>管理已有授权<\/summary>/)
+  assert.match(desktop, /打开「许可证管理」/)
+  assert.doesNotMatch(desktop, /license-login|恢复授权|转移授权/)
+})

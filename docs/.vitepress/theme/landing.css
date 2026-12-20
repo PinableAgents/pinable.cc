@@ -1,0 +1,530 @@
+/**
+ * Marketing-page layout vocabulary — Finch-style redesign.
+ *
+ * Core layout change: sections with a #panel slot use a two-column split
+ * (text left, panel right), alternating every other section. Sections without
+ * a panel remain full-width.
+ *
+ * WHY EVERY SELECTOR IS PREFIXED WITH `.vp-doc`
+ * The default theme ships prose rules at (0,1,1). Prefixing lifts our rules
+ * to (0,2,0)+, which overrides them without !important.
+ */
+
+/* ========================================
+   Page shell
+   ======================================== */
+.vp-doc .landing-page {
+  width: min(var(--pa-page-width), 100% - var(--pa-gutter));
+  margin: 0 auto;
+  padding: 0 0 96px;
+}
+
+.vp-doc .landing-section,
+.vp-doc .features-section {
+  scroll-margin-top: calc(var(--vp-nav-height) + 32px);
+}
+
+.vp-doc .landing-section {
+  padding: 96px 0;
+  border-top: 1px solid var(--vp-c-border);
+}
+
+.vp-doc .landing-section:first-child {
+  border-top: none;
+}
+
+/* ========================================
+   Split layout — Finch-style side-by-side
+   ======================================== */
+.vp-doc .landing-section--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 72px;
+  align-items: center;
+}
+
+/* Alternate: even split sections flip panel to left side */
+.vp-doc .landing-section--split:nth-child(even) {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.vp-doc .landing-section--split:nth-child(even) .landing-section-content {
+  order: 2;
+}
+
+.vp-doc .landing-section--split:nth-child(even) .landing-panel {
+  order: 1;
+}
+
+/* In split mode the panel sits beside the text, no top margin */
+.vp-doc .landing-section--split .landing-panel {
+  margin-top: 0;
+}
+
+/* In split mode, bullet points become single column */
+.vp-doc .landing-section--split .landing-points {
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+/* ========================================
+   Section header
+   ======================================== */
+.vp-doc .landing-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+
+.vp-doc .landing-title {
+  margin: 0 0 16px;
+  max-width: 20em;
+  font-family: var(--pa-font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--vp-c-text-1);
+  text-wrap: balance;
+}
+
+.vp-doc .landing-lead {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+  text-wrap: pretty;
+}
+
+/* ========================================
+   Bullet triad
+   ======================================== */
+.vp-doc .landing-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .landing-points li {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.vp-doc .landing-points strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--vp-c-text-1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* ========================================
+   Panel — the screenshot / mockup surface
+   ======================================== */
+.vp-doc .landing-panel {
+  margin-top: 40px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--pa-radius-lg);
+  background: var(--vp-c-bg-elv);
+  overflow: hidden;
+  box-shadow: var(--pa-shadow-lg);
+}
+
+.vp-doc .landing-panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-3);
+  font-size: 0.8125rem;
+}
+
+/* macOS-style traffic lights */
+.vp-doc .landing-panel-bar::before {
+  content: '';
+  display: inline-flex;
+  width: 40px;
+  height: 10px;
+  background:
+    radial-gradient(circle, #ff5f57 0 4px, transparent 4px) 0 0 / 12px 10px no-repeat,
+    radial-gradient(circle, #febc2e 0 4px, transparent 4px) 14px 0 / 12px 10px no-repeat,
+    radial-gradient(circle, #28c840 0 4px, transparent 4px) 28px 0 / 12px 10px no-repeat;
+  flex-shrink: 0;
+}
+
+.vp-doc .landing-panel-body {
+  padding: 24px;
+}
+
+/* ========================================
+   Screenshot inside a panel
+   ======================================== */
+.vp-doc .landing-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--pa-radius);
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .landing-panel-body:has(> .landing-shot) {
+  padding: 0;
+}
+
+.vp-doc .landing-panel-body:has(> .landing-shot) .landing-shot {
+  border: none;
+  border-radius: 0;
+}
+
+/* ========================================
+   Capability matrix
+   ======================================== */
+.vp-doc .landing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 40px;
+  background: var(--vp-c-border);
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--pa-radius-lg);
+  overflow: hidden;
+}
+
+.vp-doc .landing-grid > * {
+  padding: 20px;
+  background: var(--vp-c-bg-elv);
+}
+
+.vp-doc .landing-grid h3 {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .landing-grid p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+/* ========================================
+   Inline monospace
+   ======================================== */
+.vp-doc .landing-mono {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.875em;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--pa-radius-sm);
+  padding: 0.1em 0.4em;
+  white-space: nowrap;
+}
+
+/* ========================================
+   Chips
+   ======================================== */
+.vp-doc .landing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .landing-chips li {
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--pa-radius-sm);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.75rem;
+}
+
+/* ========================================
+   Links and buttons
+   ======================================== */
+.vp-doc .landing-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--pa-radius);
+  background: transparent;
+  color: var(--vp-c-text-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--pa-transition), border-color var(--pa-transition);
+}
+
+.vp-doc .landing-link-button:hover {
+  background: var(--vp-c-bg-soft);
+  border-color: var(--vp-c-text-3);
+  text-decoration: none;
+}
+
+.vp-doc .landing-link-button-accent {
+  background: var(--vp-c-neutral);
+  border-color: var(--vp-c-neutral);
+  color: var(--vp-c-neutral-inverse);
+}
+
+.vp-doc .landing-link-button-accent:hover {
+  background: var(--vp-c-text-1);
+  border-color: var(--vp-c-text-1);
+  color: var(--vp-c-neutral-inverse);
+}
+
+/* ========================================
+   Testimonials — user quote grid
+   ======================================== */
+.vp-doc .landing-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .landing-quote {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--pa-radius-lg);
+  background: var(--vp-c-bg-elv);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow var(--pa-transition);
+}
+
+.vp-doc .landing-quote:hover {
+  box-shadow: var(--pa-shadow);
+}
+
+.vp-doc .landing-quote-body {
+  flex: 1;
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.vp-doc .landing-quote-body::before {
+  content: '\201C';
+  display: block;
+  margin-bottom: 8px;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--vp-c-text-3);
+  font-family: Georgia, serif;
+}
+
+.vp-doc .landing-quote-author {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--vp-c-text-3);
+}
+
+.vp-doc .landing-quote-author strong {
+  display: block;
+  color: var(--vp-c-text-1);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* ========================================
+   Closing CTA
+   ======================================== */
+.vp-doc .landing-cta {
+  padding: 96px 0 0;
+  border-top: 1px solid var(--vp-c-border);
+  text-align: center;
+}
+
+.vp-doc .landing-cta h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  border-top: none;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--vp-c-text-1);
+  text-wrap: balance;
+}
+
+.vp-doc .landing-cta p {
+  margin: 0 auto;
+  max-width: 56ch;
+  color: var(--vp-c-text-2);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.vp-doc .landing-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+/* ========================================
+   Carousel frame (about page)
+   ======================================== */
+.vp-doc .landing-frame {
+  margin-top: 8px;
+}
+
+/* Downloads page: one action up front; guidance stays within reach. */
+.vp-doc .downloads-page {
+  width: min(var(--pa-page-width), 100% - var(--pa-gutter));
+  margin: 0 auto;
+  padding: clamp(40px, 8vw, 96px) 0 clamp(52px, 8vw, 96px);
+}
+
+.vp-doc .downloads-panel {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.vp-doc .downloads-panel h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5.6vw, 3.85rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.vp-doc .downloads-panel .hero-downloads {
+  align-items: center;
+  margin-top: 24px;
+}
+
+.vp-doc .downloads-panel .hd-row { justify-content: center; }
+.vp-doc .downloads-panel .hd-list { width: 100%; text-align: left; }
+
+.vp-doc .downloads-help { max-width: 800px; margin: clamp(36px, 7vw, 68px) auto 0; }
+
+.vp-doc .downloads-note {
+  border-top: 1px solid var(--vp-c-border);
+}
+
+.vp-doc .downloads-note[open] { padding-bottom: 20px; }
+.vp-doc .downloads-note summary { min-height: 48px; padding: 12px 0; cursor: pointer; font-weight: 600; }
+.vp-doc .downloads-note summary:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+.vp-doc .downloads-note summary::marker { color: var(--vp-c-text-2); }
+.vp-doc .downloads-note > p { margin: 0 0 12px; color: var(--vp-c-text-2); }
+.vp-doc .downloads-note > a { display: inline-block; margin-top: 14px; }
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 1024px) {
+  .vp-doc .landing-section--split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .vp-doc .landing-section--split:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .vp-doc .landing-section--split:nth-child(even) .landing-section-content {
+    order: 1;
+  }
+
+  .vp-doc .landing-section--split:nth-child(even) .landing-panel {
+    order: 2;
+  }
+
+  .vp-doc .landing-section--split .landing-panel {
+    margin-top: 32px;
+  }
+
+  .vp-doc .landing-section--split .landing-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .vp-doc .landing-points,
+  .vp-doc .landing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vp-doc .landing-section {
+    padding: 64px 0;
+  }
+
+  .vp-doc .landing-quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .vp-doc .landing-points,
+  .vp-doc .landing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .vp-doc .landing-grid {
+    gap: 1px;
+  }
+
+  .vp-doc .landing-title {
+    font-size: 1.625rem;
+  }
+
+  .vp-doc .landing-section--split .landing-points {
+    grid-template-columns: 1fr;
+  }
+
+  .vp-doc .landing-quotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .vp-doc .landing-section {
+    padding: 44px 0;
+  }
+
+  .vp-doc .landing-panel-body {
+    padding: 18px;
+  }
+
+  .vp-doc .landing-cta {
+    padding-top: 64px;
+  }
+}
