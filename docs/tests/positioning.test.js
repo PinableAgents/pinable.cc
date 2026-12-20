@@ -40,7 +40,8 @@ test('download and licensing stay separate', () => {
 })
 
 test('Desktop has a canonical route and old links keep their query and section', () => {
-  assert.deepEqual(productNav.find(({ link }) => link === '/desktop'), { text: 'Desktop', link: '/desktop' })
+  assert.deepEqual(productNav.find(({ link }) => link === '/desktop'), { text: 'PinableDesktop', link: '/desktop' })
+  assert.deepEqual(productNav.find(({ link }) => link === '/work'), { text: 'PinableWork', link: '/work' })
   assert.equal(productNav.some(({ link }) => link === '/about'), false)
   assert.match(read('../.vitepress/theme/components/HomeExperience.vue'), /withBase\('\/desktop'\)/)
   assert.match(read('../desktop.md'), /href: https:\/\/pinable\.cc\/desktop/)
