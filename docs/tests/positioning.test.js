@@ -10,6 +10,7 @@ test('home retains the capabilities deep link and separates Desktop from Work', 
   assert.match(home, /text: "专注个人的创意"/)
   assert.match(home, /专注团队的创意/)
   assert.match(home, /href="\/work"/)
+  assert.match(home, /设备配对与仓库同步不代表交付完成.*结果回写仍在验证/)
   assert.doesNotMatch(home, /一键验收|assets.functions/)
   assert.doesNotMatch(home, /用户声音/)
 })
